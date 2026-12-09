@@ -3,7 +3,7 @@
 from random import randint
 
 
-# Part (a): The input n is a positive integer. The result is the pair (y, luck)
+# Part (a): The input n is a positive integer. The result is the list [y, luck]
 def fun(n):
     # Every call rolls once, including the calls for n = 1 and n = 2.
     luck = 0
@@ -22,7 +22,7 @@ def fun(n):
         # only this new call passes its luck score back up to the current call
         luck = fun(n - 1)[1] + luck
 
-    return y, luck
+    return [y, luck]
 
 
 # Part (c). This helper keeps one extra value so it only neds ONE earlier call
@@ -50,7 +50,7 @@ def fun_one_step(n):
     # The extra middle value is only for the calculation. Return the same
     # two entries as part (a) so the caller can use either function.
     values = values_one_step(n)
-    return values[0], values[2]
+    return [values[0], values[2]]
 
 
 if __name__ == "__main__":
